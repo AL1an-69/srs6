@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Удаление записи{% endblock %}
+{% block content %}
+  <section class="card content-panel"><div class="card-body">
+    <p class="text-secondary mb-2">{{ section.title }}</p>
+    <h1 class="h2 mb-4">Удаление записи</h1>
+    <p>Подтвердите удаление записи «{{ object }}».</p>
+    {% if section.cascade %}
+      <p class="text-danger">Связанные с факультетом учебные группы и курсы также будут удалены.</p>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Удалить</button>
+      <a class="btn btn-outline-secondary" href="{% url section.list_url %}">Отмена</a>
+    </form>
+    </div>
+  </section>
+{% endblock %}

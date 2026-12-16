@@ -1,0 +1,23 @@
+{% load l10n %}
+<div class="col-12 col-xl-6">
+  <section class="card h-100">
+    <div class="card-header">
+      <div><h3 class="card-title">{{ item.title }}</h3><div class="text-secondary small mt-1">{{ item.subtitle }}</div></div>
+    </div>
+    <div class="card-body">
+      {% for row in item.rows %}
+        <div class="dashboard-bar">
+          <div class="d-flex justify-content-between gap-2"><span>{{ row.name }}</span><strong>{{ row.value }}</strong></div>
+          <div class="dashboard-track" aria-hidden="true">
+            <div class="dashboard-fill bg-{{ item.tone }}" style="width: {{ row.width|unlocalize }}%"></div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-secondary mb-0">По выбранным условиям записей нет.</p>
+      {% endfor %}
+      {% if item.rows and not item.maximum %}
+        <p class="text-secondary small mt-3 mb-0">Для всех записей в этом срезе значение равно нулю.</p>
+      {% endif %}
+    </div>
+  </section>
+</div>

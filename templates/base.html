@@ -1,0 +1,68 @@
+{% load static %}
+<!doctype html>
+<html lang="ru" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Обзор{% endblock %} · Учебный реестр</title>
+  <link rel="stylesheet" href="{% static 'vendor/tabler/css/tabler.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="page registry">
+    {% with route=request.resolver_match.url_name %}
+    <aside class="navbar navbar-vertical navbar-expand-lg app-sidebar" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand app-brand" href="{% url 'index' %}">
+          <span class="brand-mark" aria-hidden="true">УР</span><span>Учебный реестр</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#app-menu"
+                aria-controls="app-menu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <nav class="collapse navbar-collapse" id="app-menu" aria-label="Основная навигация">
+          <ul class="navbar-nav">
+            <li class="nav-item{% if route == 'index' %} active{% endif %}">
+              <a class="nav-link" href="{% url 'index' %}"{% if route == 'index' %} aria-current="page"{% endif %}>Обзор</a>
+            </li>
+            {% if user.is_authenticated %}
+              <li class="nav-item{% if section.key == 'department' %} active{% endif %}"><a class="nav-link" href="{% url 'department_list' %}"{% if route == 'department_list' %} aria-current="page"{% endif %}>Факультеты</a></li>
+              <li class="nav-item{% if section.key == 'academic_group' %} active{% endif %}"><a class="nav-link" href="{% url 'academic_group_list' %}"{% if route == 'academic_group_list' %} aria-current="page"{% endif %}>Учебные группы</a></li>
+              <li class="nav-item{% if section.key == 'course' %} active{% endif %}"><a class="nav-link" href="{% url 'course_list' %}"{% if route == 'course_list' %} aria-current="page"{% endif %}>Курсы</a></li>
+              <li class="nav-item{% if dashboard_section %} active{% endif %}"><a class="nav-link" href="{% url 'analytics_overview' %}"{% if dashboard_section %} aria-current="true"{% endif %}>Дашборды</a></li>
+              <li class="nav-item{% if route == 'workspace' %} active{% endif %}"><a class="nav-link" href="{% url 'workspace' %}"{% if route == 'workspace' %} aria-current="page"{% endif %}>Менеджер данных</a></li>
+              <li class="nav-item{% if route == 'profile' %} active{% endif %}"><a class="nav-link" href="{% url 'profile' %}"{% if route == 'profile' %} aria-current="page"{% endif %}>Профиль</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+    </aside>
+    {% endwith %}
+    <div class="page-wrapper">
+      <header class="app-toolbar">
+        <div class="container-xl toolbar-content">
+          <span class="text-secondary">Учебные данные</span>
+          <div class="d-flex align-items-center gap-2">
+            {% if user.is_authenticated %}
+              <a class="account-name link-secondary" href="{% url 'profile' %}">{{ user.username }}</a>
+              <form method="post" action="{% url 'logout' %}" class="m-0">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-secondary" type="submit">Выйти</button>
+              </form>
+            {% elif request.resolver_match.url_name != 'login' %}
+              <a class="btn btn-sm btn-primary" href="{% url 'login' %}">Войти</a>
+            {% endif %}
+          </div>
+        </div>
+      </header>
+      <main class="page-body">
+        <div class="container-xl">
+          {% block content %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="{% static 'vendor/tabler/js/tabler.min.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

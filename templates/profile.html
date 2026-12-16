@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+  <section class="card content-panel"><div class="card-body">
+    <h1 class="h2 mb-4">Профиль пользователя</h1>
+    <dl class="row mb-4">
+      <dt class="col-sm-4">Имя пользователя</dt>
+      <dd class="col-sm-8">{{ user.username }}</dd>
+      <dt class="col-sm-4">Статус</dt>
+      <dd class="col-sm-8">
+        {% if is_methodist %}
+          <span class="badge text-bg-success">Методист</span>
+        {% elif user.is_superuser %}
+          <span class="badge text-bg-danger">Администратор</span>
+        {% else %}
+          <span class="badge text-bg-primary">Пользователь</span>
+        {% endif %}
+      </dd>
+    </dl>
+    <a class="btn btn-primary" href="{% url 'course_list' %}">Посмотреть курсы</a>
+    </div>
+  </section>
+{% endblock %}

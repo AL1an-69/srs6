@@ -1,0 +1,8 @@
+<nav class="nav nav-tabs mb-3 dashboard-tabs" aria-label="Дашборды">
+  {% for key, label in sections %}
+    {% with route='analytics_'|add:key %}
+      <a class="nav-link{% if key == dashboard_section %} active{% endif %}" href="{% url route %}{% if selected %}?faculty={{ selected|urlencode }}{% endif %}"
+         {% if key == dashboard_section %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endwith %}
+  {% endfor %}
+</nav>

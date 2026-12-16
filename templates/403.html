@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Доступ запрещён{% endblock %}
+{% block content %}
+  <section class="card content-panel"><div class="card-body">
+    <h1 class="h2 mb-3">Доступ запрещён</h1>
+    <p>Изменять учебные данные могут только пользователи группы «Методист».</p>
+    <a class="btn btn-outline-primary" href="{% url 'department_list' %}">К списку факультетов</a>
+    </div>
+  </section>
+{% endblock %}

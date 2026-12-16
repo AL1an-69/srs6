@@ -1,0 +1,54 @@
+<div class="modal modal-blur fade" id="record-editor" tabindex="-1" aria-labelledby="editor-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="record-form" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title" id="editor-title">Запись</h2>
+        <button type="button" class="btn-close" aria-label="Закрыть" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-danger" id="editor-error" role="alert" hidden></div>
+        <fieldset id="editor-fields">
+          <div class="mb-3">
+            <label class="form-label required" for="editor-name" id="editor-name-label">Название</label>
+            <input class="form-control" id="editor-name" name="name" maxlength="200" required aria-describedby="editor-name-error">
+            <div class="invalid-feedback" id="editor-name-error"></div>
+          </div>
+          <div id="editor-course-fields">
+            <div class="mb-3">
+              <label class="form-label required" for="editor-department">Факультет</label>
+              <select class="form-select" id="editor-department" name="department" required aria-describedby="editor-department-error"></select>
+              <div class="invalid-feedback" id="editor-department-error"></div>
+            </div>
+            <div>
+              <label class="form-label" for="editor-description">Описание</label>
+              <textarea rows="3" class="form-control" id="editor-description" name="description"></textarea>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-bs-dismiss="modal">Отмена</button>
+        <button type="submit" class="btn btn-primary" id="editor-submit">Сохранить</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal modal-blur fade" id="delete-confirmation" tabindex="-1" aria-labelledby="delete-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="delete-form">
+      <div class="modal-header">
+        <h2 class="modal-title" id="delete-title">Подтвердите удаление</h2>
+        <button type="button" class="btn-close" aria-label="Закрыть" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="delete-question" class="mb-0"></p>
+        <div class="alert alert-danger mt-3 mb-0" id="delete-error" role="alert" hidden></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-bs-dismiss="modal">Отмена</button>
+        <button type="submit" class="btn btn-danger" id="delete-submit">Удалить</button>
+      </div>
+    </form>
+  </div>
+</div>

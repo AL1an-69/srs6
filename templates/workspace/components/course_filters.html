@@ -1,0 +1,26 @@
+<form id="course-filters" class="workspace-filters">
+  <div>
+    <label class="form-label" for="filter-search">Поиск</label>
+    <input class="form-control" type="search" id="filter-search" name="search" maxlength="100" placeholder="Название или описание">
+  </div>
+  <div>
+    <label class="form-label" for="filter-department">Факультет</label>
+    <select class="form-select" id="filter-department" name="department"><option value="">Все факультеты</option></select>
+  </div>
+  <div>
+    <label class="form-label" for="filter-ordering">Сортировка</label>
+    <select class="form-select" id="filter-ordering" name="ordering">
+      <option value="title">По названию</option><option value="-title">В обратном порядке</option><option value="-id">Сначала новые</option>
+    </select>
+  </div>
+  <div>
+    <label class="form-label" for="filter-description">Описание</label>
+    <select class="form-select" id="filter-description" name="description">
+      <option value="">Любое</option><option value="filled">С описанием</option><option value="empty">Без описания</option>
+    </select>
+  </div>
+  <div class="btn-list workspace-filter-actions">
+    <button class="btn btn-primary" type="submit">Применить</button>
+    <button class="btn" type="reset">Сбросить</button>
+  </div>
+</form>

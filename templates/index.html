@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Обзор{% endblock %}
+{% block content %}
+  {% if user.is_authenticated %}
+    <div class="page-heading">
+      <h1 class="page-title">Обзор учебных данных</h1>
+      <p class="text-secondary mb-0">Актуальные записи по разделам реестра.</p>
+    </div>
+    <div class="row g-3">
+      {% for card in cards %}
+        <div class="col-12 col-sm-6 col-xl-4 dashboard-col">
+          <a class="card section-card text-reset text-decoration-none h-100" href="{% url card.url %}">
+            <div class="card-body d-flex align-items-center gap-3">
+              <span class="avatar bg-{{ card.tone }}-lt text-{{ card.tone }}" aria-hidden="true">{{ card.code }}</span>
+              <div>
+                <div class="text-secondary">{{ card.title }}</div>
+                <div class="h2 mb-0" data-metric="{{ card.url }}">{{ card.count }}</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <section class="card">
+      <div class="card-body p-4">
+        <h1 class="page-title mb-2">Учебный реестр</h1>
+        <p class="text-secondary mb-3">Факультеты, учебные группы и курсы в одном каталоге.</p>
+        <a class="btn btn-primary" href="{% url 'login' %}">Войти в систему</a>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

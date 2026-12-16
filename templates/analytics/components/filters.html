@@ -1,0 +1,27 @@
+<div class="card mb-3">
+  <form class="card-body dashboard-filters" id="dashboard-filters" method="get" action="{{ request.path }}">
+    <div>
+      <label class="form-label" for="dashboard-faculty">Факультет</label>
+      <select class="form-select" name="faculty" id="dashboard-faculty">
+        <option value="">Все факультеты</option>
+        {% for faculty in faculties %}
+          <option value="{{ faculty.pk }}"{% if selected == faculty.pk|stringformat:"s" %} selected{% endif %}>{{ faculty.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    {% if dashboard_section == 'courses' %}
+      <div>
+        <label class="form-label" for="dashboard-description">Описание курса</label>
+        <select class="form-select" name="description" id="dashboard-description">
+          <option value="">Все курсы</option>
+          <option value="filled"{% if description == 'filled' %} selected{% endif %}>С описанием</option>
+          <option value="empty"{% if description == 'empty' %} selected{% endif %}>Без описания</option>
+        </select>
+      </div>
+    {% endif %}
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary" type="submit">Применить</button>
+      <a class="btn" href="{{ request.path }}" id="dashboard-reset">Сбросить</a>
+    </div>
+  </form>
+</div>

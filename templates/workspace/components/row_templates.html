@@ -1,0 +1,26 @@
+<template id="course-row-template">
+  <tr>
+    <th scope="row">
+      <span data-field="title"></span>
+      <small class="d-block d-md-none fw-normal text-secondary" data-field="department_mobile"></small>
+      <small class="d-block fw-normal text-secondary" data-field="description"></small>
+    </th>
+    <td class="d-none d-md-table-cell" data-field="department_name"></td>
+    {% if can_manage %}<td data-actions></td>{% endif %}
+  </tr>
+</template>
+<template id="department-row-template">
+  <tr>
+    <th scope="row" data-field="name"></th>
+    <td class="text-end" data-field="course_count"></td>
+    {% if can_manage %}<td data-actions></td>{% endif %}
+  </tr>
+</template>
+{% if can_manage %}
+  <template id="workspace-actions-template">
+    <div class="workspace-actions">
+      <button type="button" class="btn btn-sm btn-outline-primary" data-action="edit" data-bs-toggle="modal" data-bs-target="#record-editor">Изменить</button>
+      <button type="button" class="btn btn-sm btn-outline-danger" data-action="delete" data-bs-toggle="modal" data-bs-target="#delete-confirmation">Удалить</button>
+    </div>
+  </template>
+{% endif %}

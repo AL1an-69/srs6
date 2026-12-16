@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}{{ section.title }}{% endblock %}
+{% block content %}
+  <div class="page-heading heading-actions">
+    <h1 class="page-title">{{ section.title }}</h1>
+    {% if is_methodist %}
+      <a class="btn btn-primary" href="{% url section.create_url %}">Добавить</a>
+    {% endif %}
+  </div>
+  <section class="card" aria-label="{{ section.title }}">
+    <div class="card-body border-bottom">
+      <form class="search-bar" method="get" role="search">
+        <label class="visually-hidden" for="record-query">Поиск по списку</label>
+        <input class="form-control" id="record-query" type="search" name="q" value="{{ query }}" maxlength="100"
+               placeholder="{% if section.department %}Название или факультет{% else %}Название факультета{% endif %}">
+        <button class="btn" type="submit">Найти</button>
+        {% if query %}<a class="btn btn-ghost-secondary" href="{% url section.list_url %}">Сбросить</a>{% endif %}
+      </form>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-vcenter card-table registry-table">
+        <thead>
+          <tr>
+            <th scope="col" class="d-none d-md-table-cell">ID</th>
+            <th scope="col">Название</th>
+            {% if section.department %}<th scope="col" class="d-none d-md-table-cell">Факультет</th>{% endif %}
+            {% if section.description %}<th scope="col" class="d-none d-xl-table-cell">Описание</th>{% endif %}
+            {% if is_methodist %}<th scope="col">Действия</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for record in object_list %}
+            <tr>
+              <td class="text-secondary d-none d-md-table-cell">{{ record.pk }}</td>
+              <th scope="row" class="fw-semibold">
+                {{ record }}
+                {% if section.department %}<small class="d-block d-md-none text-secondary fw-normal">{{ record.department }}</small>{% endif %}
+                {% if section.description and record.description %}<small class="d-block d-xl-none text-secondary fw-normal mt-1">{{ record.description }}</small>{% endif %}
+              </th>
+              {% if section.department %}<td class="d-none d-md-table-cell">{{ record.department }}</td>{% endif %}
+              {% if section.description %}<td class="text-secondary d-none d-xl-table-cell">{{ record.description|default:"Нет описания" }}</td>{% endif %}
+              {% if is_methodist %}
+                <td>
+                  <div class="row-actions">
+                    <a class="btn btn-sm btn-outline-primary" href="{% url section.update_url record.pk %}">Изменить</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{% url section.delete_url record.pk %}">Удалить</a>
+                  </div>
+                </td>
+              {% endif %}
+            </tr>
+          {% empty %}
+            <tr><td colspan="{{ column_count }}" class="text-secondary">{% if query %}По вашему запросу ничего не найдено.{% else %}Записей пока нет.{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

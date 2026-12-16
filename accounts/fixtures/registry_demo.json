@@ -1,0 +1,76 @@
+[
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "Методист",
+    "permissions": []
+  }
+},
+{
+  "model": "accounts.department",
+  "pk": 2,
+  "fields": {
+    "name": "Информационные технологии"
+  }
+},
+{
+  "model": "accounts.department",
+  "pk": 3,
+  "fields": {
+    "name": "Прикладная математика"
+  }
+},
+{
+  "model": "accounts.academicgroup",
+  "pk": 1,
+  "fields": {
+    "name": "М3О-236БВ-25",
+    "department": 2
+  }
+},
+{
+  "model": "accounts.academicgroup",
+  "pk": 2,
+  "fields": {
+    "name": "М3О-237БВ-25",
+    "department": 3
+  }
+},
+{
+  "model": "accounts.course",
+  "pk": 2,
+  "fields": {
+    "title": "Веб-программирование",
+    "description": "HTML, Django и обработка запросов",
+    "department": 2
+  }
+},
+{
+  "model": "accounts.course",
+  "pk": 3,
+  "fields": {
+    "title": "Базы данных",
+    "description": "Реляционная модель и SQL",
+    "department": 2
+  }
+},
+{
+  "model": "accounts.course",
+  "pk": 4,
+  "fields": {
+    "title": "Программирование на Python",
+    "description": "Типы данных и функции",
+    "department": 2
+  }
+},
+{
+  "model": "accounts.course",
+  "pk": 5,
+  "fields": {
+    "title": "Математическое моделирование",
+    "description": "Модели и численные методы",
+    "department": 3
+  }
+}
+]

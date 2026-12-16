@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Менеджер данных{% endblock %}
+{% block content %}
+  <header class="page-heading heading-actions">
+    <div>
+      <h1 class="page-title">Менеджер учебных данных</h1>
+      <p class="text-secondary mb-0">Факультеты и курсы учебного реестра.</p>
+    </div>
+    {% if can_manage %}
+      <span class="badge bg-teal-lt">Методист</span>
+    {% else %}
+      <span class="badge bg-secondary-lt">Только просмотр</span>
+    {% endif %}
+  </header>
+  <div id="registry-workspace" data-courses="{% url 'api-course-list' %}"
+       data-departments="{% url 'api-department-list' %}" data-manage="{{ can_manage|yesno:'true,false' }}">
+    <div hidden>{% csrf_token %}</div>
+    <div class="nav nav-tabs mb-3 workspace-tabs" aria-label="Разделы менеджера">
+      <button class="nav-link active" type="button" data-section="courses" aria-pressed="true">Курсы</button>
+      <button class="nav-link" type="button" data-section="departments" aria-pressed="false">Факультеты</button>
+    </div>
+    <div id="workspace-notice" class="alert" role="status" aria-live="polite" hidden></div>
+    <section class="card mb-3" id="workspace-courses" aria-labelledby="courses-title">
+      <div class="card-header heading-actions">
+        <h2 class="card-title" id="courses-title">Каталог курсов</h2>
+        {% if can_manage %}
+          <button type="button" class="btn btn-primary" data-create="courses" data-bs-toggle="modal" data-bs-target="#record-editor">Добавить курс</button>
+        {% endif %}
+      </div>
+      <div class="card-body border-bottom">{% include 'workspace/components/course_filters.html' %}</div>
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table workspace-table">
+          <thead><tr>
+            <th scope="col">Курс</th><th scope="col" class="d-none d-md-table-cell">Факультет</th>
+            {% if can_manage %}<th scope="col">Действия</th>{% endif %}
+          </tr></thead>
+          <tbody id="course-rows"></tbody>
+        </table>
+      </div>
+      <div class="card-footer workspace-pagination" id="course-pagination">
+        <span class="text-secondary" id="course-total"></span>
+        <div class="btn-list">
+          <button class="btn btn-sm" type="button" id="courses-prev" disabled>Назад</button>
+          <button class="btn btn-sm" type="button" id="courses-next" disabled>Далее</button>
+        </div>
+      </div>
+    </section>
+    <section class="card" id="workspace-departments" aria-labelledby="departments-title" hidden>
+      <div class="card-header heading-actions">
+        <h2 class="card-title" id="departments-title">Справочник факультетов</h2>
+        {% if can_manage %}
+          <button type="button" class="btn btn-primary" data-create="departments" data-bs-toggle="modal" data-bs-target="#record-editor">Добавить факультет</button>
+        {% endif %}
+      </div>
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table workspace-table">
+          <thead><tr>
+            <th scope="col">Факультет</th><th scope="col" class="text-end">Курсы</th>
+            {% if can_manage %}<th scope="col">Действия</th>{% endif %}
+          </tr></thead>
+          <tbody id="department-rows"></tbody>
+        </table>
+      </div>
+    </section>
+    {% include 'workspace/components/row_templates.html' %}
+    {% if can_manage %}{% include 'workspace/components/dialogs.html' %}{% endif %}
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/workspace.js' %}" defer></script>
+{% endblock %}
